@@ -552,6 +552,7 @@ header.site-header{
   display:flex;flex-direction:column;gap:4px;
   text-wrap:pretty;line-height:1.65;
 }
+.price-card .req:not(:last-child){margin-bottom:18px}
 .price-card .req strong{
   color:var(--navy);font-size:11px;letter-spacing:.12em;
 }
@@ -814,7 +815,8 @@ header.site-header{
 .apply .deadline-block .date{
   font-size:22px;color:#fff;font-weight:600;
 }
-.apply .btn-primary{font-size:17px;padding:18px 44px}
+.apply .btn-primary{font-size:17px;padding:18px 44px;line-height:1.4;text-align:center}
+.apply .btn-primary small{font-size:13px;font-weight:500;opacity:.9}
 .apply-cta{
   display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center;
 }
@@ -914,14 +916,14 @@ footer.site-footer{
 <body>
 
 <!-- ====================================================
-     上部告知バー（チーム講習 受付窓口）
+     上部告知バー（受講料・申込へ誘導）
      画面最上部に常時表示・sticky。スマホでは折返し対応。
      ==================================================== -->
-<a class="team-notice-bar" href="#flow">
+<a class="team-notice-bar" href="#pricing">
   <span class="new-badge">NEW</span>
   <span class="label">2027年度 受付中</span>
   <span class="dot">·</span>
-  <span class="text">タンブリング基礎指導講習会（3級相当）を新設／対面8日程・申込は通年</span>
+  <span class="text">タンブリング基礎指導講習会（オンライン）を新設／対面8日程・申込は通年</span>
   <span class="arrow">→</span>
 </a>
 
@@ -974,27 +976,27 @@ footer.site-footer{
       </p>
       <div class="hero-meta">
         <span>2027（令和9）年度　申込受付は通年</span>
-        <span>タンブリング基礎指導講習会（3級相当）を新設</span>
+        <span>タンブリング基礎指導講習会（オンライン）を新設</span>
         <span>2級・1級は対面必須</span>
       </div>
       <div class="hero-cta">
-        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform" target="_blank" rel="noopener">受講を申し込む</a>
+        <a class="btn-primary" href="#apply">受講を申し込む</a>
         <a class="btn-secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSd_By9XU-ZyOG4cfNkAzY-6F7KR6ekxFtaTGVy1Fl9T35EMHw/viewform" target="_blank" rel="noopener">資料請求（無料）</a>
       </div>
     </div>
     <div class="hero-mark">
-      <img src="assets/cta-mark-level2.png" alt="CTA Level 2 認定マーク">
+      <img src="assets/cta-mark.png" alt="CTA 公式認定マーク">
     </div>
   </div>
 </section>
 
 <!-- ====================================================
      申込締切バー
-     編集ポイント：締切日 → 4月15日（木）の部分
+     編集ポイント：受付期間の文言
      ==================================================== -->
 <div class="deadline-bar">
   <span class="badge">申込受付中</span>
-  申込受付期間 <strong>2027年2月1日（月）〜 4月15日（木）</strong>
+  申込受付は<strong>通年</strong>です
 </div>
 
 <!-- ====================================================
@@ -1056,18 +1058,18 @@ footer.site-footer{
   </div>
 </section>
 <!-- ====================================================
-     3つの級と、できること（2027年度 新設）
+     3つの段階と、できること（2027年度 新設）
      ==================================================== -->
 <section class="grades" id="grades">
   <div class="container">
-    <p class="eyebrow center">Three Classes</p>
-    <h2 class="section-title">級ごとに、できることが決まっています</h2>
+    <p class="eyebrow center">Three Stages</p>
+    <h2 class="section-title">段階ごとに、できることが決まっています</h2>
     <div class="lp-boundary">
-      <p class="lp-boundary-kick">CLASS 3 — FOUNDATION</p>
-      <p class="lp-boundary-main">3級は、自分のチームの練習を「安全な状態かどうか」判断するための級です。選手の身体に触れる補助、および技の技術指導は2級から行えます。</p>
+      <p class="lp-boundary-kick">FOUNDATION — 基礎指導講習会</p>
+      <p class="lp-boundary-main">基礎指導講習会は、自分のチームの練習を「安全な状態かどうか」判断するための講習です。選手の身体に触れる補助、および技の技術指導は2級から行えます。</p>
     </div>
     <table class="lp-compare">
-      <thead><tr><th></th><th>3級<br><small>基礎指導講習会</small></th><th>2級</th><th>1級</th></tr></thead>
+      <thead><tr><th></th><th>基礎指導講習会<br><small>（修了証）</small></th><th>2級</th><th>1級</th></tr></thead>
       <tbody>
         <tr><th>到達点</th><td>見て判断できる</td><td>教えられる・直せる</td><td>なぜそうなるか説明できる</td></tr>
         <tr><th>技の話</th><td>どこが危ないかまで</td><td>どう教え、どう直すか</td><td>物理的根拠から設計する</td></tr>
@@ -1076,7 +1078,7 @@ footer.site-footer{
         <tr><th>発行</th><td>修了証</td><td>認定</td><td>認定</td></tr>
       </tbody>
     </table>
-    <p class="lp-small center">3級は「2級の前段」ではありません。<b>アシスタントコーチ・高校生・選手ご本人・保護者の方など、指導者でない方にも同じ安全基準を持っていただく</b>ための級です。</p>
+    <p class="lp-small center">基礎指導講習会は「2級の前段」ではありません。<b>アシスタントコーチ・高校生・選手ご本人・保護者の方など、指導者でない方にも同じ安全基準を持っていただく</b>ための講習です。</p>
   </div>
 </section>
 
@@ -1208,12 +1210,12 @@ footer.site-footer{
   <div class="container">
     <p class="eyebrow center">Pricing</p>
     <h2 class="section-title">受講料・受講資格</h2>
-    <p class="section-lead center">3つの級は「難易度」ではなく「役割」が違います。</p>
+    <p class="section-lead center">3つの段階は「難易度」ではなく「役割」が違います。</p>
 
     <div class="price-grid">
       <div class="price-card">
-        <div class="level">LEVEL 3</div>
-        <h3>タンブリング基礎指導講習会<br><small>（3級相当・修了証）</small></h3>
+        <div class="level">BASIC</div>
+        <h3>タンブリング基礎指導講習会<br><small>（オンライン・修了証）</small></h3>
         <div class="amount">5,500<small>円（税込）</small></div>
         <p class="note">見て判断できる</p>
         <ul class="includes"><li>練習が安全な状態かどうか判断できる</li><li>危ないサインに気づける</li><li>やってはいけない補助を見分けて止められる</li></ul>
@@ -1231,8 +1233,9 @@ footer.site-footer{
         <ul class="includes"><li>基礎技を安全な順序で教えられる</li><li>技の危険性を構造から判断できる</li><li>補助の要否と外し時を判断できる</li></ul>
         <div class="req">
           <strong>受講資格</strong>
-          <span class="req-value">18歳以上／3級の取得は必要ありません</span>
+          <span class="req-value">18歳以上／基礎指導講習会の受講は必要ありません</span>
         </div>
+        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">2級を申し込む</a>
       </div>
       <div class="price-card">
         <div class="level">LEVEL 1</div>
@@ -1244,6 +1247,7 @@ footer.site-footer{
           <strong>受講資格</strong>
           <span class="req-value">2級の認定登録者／2級の取得が必要です</span>
         </div>
+        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">1級を申し込む</a>
       </div>
     </div>
 
@@ -1263,7 +1267,7 @@ footer.site-footer{
 <!-- ====================================================
      チーム講習（チーム単位の出張講習）
      編集ポイント：
-     - PLAN A／PLAN B の見出し・説明
+     - PLAN 1／PLAN 2 の見出し・説明
      - 「チーム講習について問い合わせる」ボタンの mailto URL（subject パラメータで件名固定）
      ==================================================== -->
 <section class="team-training" id="team">
@@ -1318,12 +1322,12 @@ footer.site-footer{
     <p class="eyebrow center">FAQ</p>
     <h2 class="section-title">よくあるご質問</h2>
     <div class="faq-list">
-      <details class="faq-item"><summary>基礎指導講習会（3級）を受けないと2級は受けられませんか。</summary><div class="answer">いいえ。2級はどなたでも直接お申し込みいただけます。基礎指導講習会は、指導者以外の方にも同じ安全基準を持っていただくための講習です。</div></details>
+      <details class="faq-item"><summary>基礎指導講習会を受けないと2級は受けられませんか。</summary><div class="answer">いいえ。2級はどなたでも直接お申し込みいただけます。基礎指導講習会は、指導者以外の方にも同じ安全基準を持っていただくための講習です。</div></details>
       <details class="faq-item"><summary>オンラインだけで2級の資格は取得できますか。</summary><div class="answer">できません。2級・1級は必ず対面講習を受けていただきます。安全を担保するには、実際の動きを見て、その場で質疑を交わすことが欠かせないためです。</div></details>
       <details class="faq-item"><summary>試験はいつ行いますか。</summary><div class="answer">対面講習の当日に行います。会場にお越しいただくのは1日だけです。</div></details>
       <details class="faq-item"><summary>不合格になった場合はどうなりますか。</summary><div class="answer">再試験は実施しません。改めてお申し込みのうえ、別の回をご受講ください。</div></details>
       <details class="faq-item"><summary>基礎指導講習会は未経験でも大丈夫ですか。</summary><div class="answer">はい。15歳以上であればどなたでも受講できます。アシスタントコーチの方、選手ご本人、保護者の方も対象です。</div></details>
-      <details class="faq-item"><summary>申込はいつでもできますか。</summary><div class="answer">はい。受付は通年です。8日程の中から、ご都合のよい回をお選びください。</div></details>
+      <details class="faq-item"><summary>申込はいつでもできますか。</summary><div class="answer">はい。基礎指導講習会・2級・1級とも、受付は通年です。基礎指導講習会はオンラインのため日程はありません。2級・1級は、8日程の中からご都合のよい回をお選びください。</div></details>
       <details class="faq-item"><summary>チーム単位で申し込めますか。</summary><div class="answer">はい。8日程へのご参加のほか、協会のコーチがチームの会場に伺う出張講習も承っています（3名から）。基礎指導講習会も、チームでまとめてお申し込みいただけます（1名5,500円）。</div></details>
       <details class="faq-item"><summary>特定の技だけ（バク転など）の講習はできますか。</summary><div class="answer">実演・補助法クリニックとして承ります。安全の土台を重視するため、2級の講習とセットでのご提供です。</div></details>
     </div>
@@ -1352,16 +1356,19 @@ footer.site-footer{
       <span class="date">通年受付</span>
     </div>
     <p class="lp-small center" style="margin-top:10px;color:rgba(255,255,255,.78)">
-      8日程から受講する1回をお選びください。締切は、選ばれた回の<b>開催3週間前</b>です。
+      2級・1級は、対面講習の回をお選びいただきます。締切は、選ばれた回の<b>開催3週間前</b>です。（基礎指導講習会はオンラインのため日程はありません）
     </p>
     <br>
     <!-- ▼ 個人向け：申込フォーム + 資料請求（Googleフォーム） -->
     <div class="apply-cta">
-      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">申込フォームへ進む</a>
+      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfDH2z_ESZ5_DypDLcO6fp_MYbRKfvxHsIxX6dOH_IaBE7fIg/viewform" target="_blank" rel="noopener">基礎指導講習会を申し込む<br><small>（オンライン・5,500円）</small></a>
+      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">2級・1級を申し込む<br><small>（対面）</small></a>
+    </div>
+    <div class="apply-cta" style="margin-top:14px">
       <a class="btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd_By9XU-ZyOG4cfNkAzY-6F7KR6ekxFtaTGVy1Fl9T35EMHw/viewform?usp=header" target="_blank" rel="noopener">まずは資料請求（無料）</a>
     </div>
     <p class="lp-small center kiso-apply-note" style="margin-top:14px;color:rgba(255,255,255,.85)">
-      上のフォームは <b>2級・1級</b> のお申し込みです。<b>タンブリング基礎指導講習会</b>（オンライン・5,500円・銀行振込）は<a href="https://docs.google.com/forms/d/e/1FAIpQLSfDH2z_ESZ5_DypDLcO6fp_MYbRKfvxHsIxX6dOH_IaBE7fIg/viewform" target="_blank" rel="noopener" style="color:#e9cf86;text-decoration:underline">こちらの専用フォーム</a>からお申し込みください。
+      基礎指導講習会はオンライン・銀行振込、2級・1級は対面の講習会です。
     </p>
     <p class="contact-note">
       お問い合わせ：<a href="mailto:cheer.tumbling.association@gmail.com">cheer.tumbling.association@gmail.com</a><br>
@@ -1373,15 +1380,11 @@ footer.site-footer{
       <div class="label">FOR  TEAMS</div>
       <h3>チーム単位でお申し込みのチーム様へ</h3>
       <p class="lead">
-        指導者数名でのご受講をご検討の場合は、専用フォーム／パンフレットをご活用ください。
+        指導者数名でのご受講をご検討の場合は、チーム講習の専用フォームよりお申し込みください。
       </p>
       <div class="actions">
         <a class="btn-team-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSf6bsIej43tnHLbvO78ZxwwtccN9nryaNKyePhj3HtfgkEjPQ/viewform" target="_blank" rel="noopener">
           チーム講習を申し込む →
-        </a>
-        <a class="btn-team-pdf" href="assets/pdf/cta-licence-pamphlet-2027.pdf" target="_blank" rel="noopener">
-          <span class="pdf-icon">PDF</span>
-          受講案内パンフレット（PDF・無料）
         </a>
       </div>
     </div>
@@ -1429,7 +1432,7 @@ footer.site-footer{
      モバイル用 浮遊ボタン（スマホで常時表示）
      ==================================================== -->
 <div class="floating-cta">
-  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">受講を申し込む（2027年度）</a>
+  <a href="#apply">受講を申し込む</a>
 </div>
 
 </body>
