@@ -63,8 +63,7 @@
     "url": "https://licence.cheer-tumbling.jp/"
   },
   "offers": [
-    {"@type":"Offer","name":"2級（基礎）","price":"29700","priceCurrency":"JPY"},
-    {"@type":"Offer","name":"1級（上級）","price":"49500","priceCurrency":"JPY"}
+    {"@type":"Offer","name":"2級（基礎）","price":"29700","priceCurrency":"JPY"}
   ]
 }
 </script>
@@ -287,6 +286,9 @@ header.site-header{
   transition:transform .15s, box-shadow .2s;
 }
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,162,71,.5)}
+/* 1級の申込は準備中（2026-12-22・帳面 集21） */
+.btn-soon{display:inline-block;background:#e4e1d8;color:#6b6b6b;padding:16px 32px;border-radius:4px;font-weight:700;letter-spacing:.06em;font-size:15px;cursor:default;user-select:none}
+.btn-soon-note{margin-top:8px;font-size:12px;color:#6b6b6b}
 .btn-secondary{
   display:inline-block;
   border:1px solid rgba(255,255,255,.5);color:#fff;
@@ -1260,7 +1262,8 @@ footer.site-footer{
           <strong>受講資格</strong>
           <span class="req-value">2級の認定登録者／2級の取得が必要です</span>
         </div>
-        <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">1級を申し込む</a>
+        <span class="btn-soon" role="note">1級は準備中です</span>
+        <p class="btn-soon-note">受付の開始は、改めてご案内します。</p>
       </div>
     </div>
 
@@ -1339,7 +1342,7 @@ footer.site-footer{
       <details class="faq-item"><summary>試験はいつ行いますか。</summary><div class="answer">対面講習の当日に行います。会場にお越しいただくのは1日だけです。</div></details>
       <details class="faq-item"><summary>不合格になった場合はどうなりますか。</summary><div class="answer">同じ回での再試験は実施しません。改めてお申し込みのうえ、別の回をご受講ください。</div></details>
       <details class="faq-item"><summary>基礎指導講習会は未経験でも大丈夫ですか。</summary><div class="answer">はい。15歳以上であればどなたでも受講できます。アシスタントコーチの方、選手ご本人、保護者の方も対象です。</div></details>
-      <details class="faq-item"><summary>申込はいつでもできますか。</summary><div class="answer">はい。基礎指導講習会・2級・1級とも、受付は通年です。基礎指導講習会はオンラインのため日程はありません。2級・1級は、8日程の中からご都合のよい回をお選びください。</div></details>
+      <details class="faq-item"><summary>申込はいつでもできますか。</summary><div class="answer">はい。基礎指導講習会・2級は、受付は通年です。基礎指導講習会はオンラインのため日程はありません。2級は、8日程の中からご都合のよい回をお選びください。1級は準備中で、受付の開始は改めてご案内します。</div></details>
       <details class="faq-item"><summary>チーム単位で申し込めますか。</summary><div class="answer">はい。協会が開催する対面講習へのご参加のほか、協会のコーチがチームの会場に伺う出張講習も承っています（3名から）。基礎指導講習会も、チームでまとめてお申し込みいただけます（1名5,500円）。</div></details>
       <details class="faq-item"><summary>特定の技だけ（バク転など）の講習はできますか。</summary><div class="answer">現在は承っておりません。まずは2級の講習で、安全の土台と補助法を体系的に学んでいただく形としています。</div></details>
     </div>
@@ -1368,19 +1371,20 @@ footer.site-footer{
       <span class="date">通年受付</span>
     </div>
     <p class="lp-small center" style="margin-top:10px;color:rgba(255,255,255,.78)">
-      2級・1級は、対面講習の回をお選びいただきます。締切は、選ばれた回の<b>開催3週間前</b>です。（基礎指導講習会はオンラインのため<span style="white-space:nowrap">日程はありません）</span>
+      2級は、対面講習の回をお選びいただきます。締切は、選ばれた回の<b>開催3週間前</b>です。（基礎指導講習会はオンラインのため<span style="white-space:nowrap">日程はありません）</span><br>
+      1級は準備中です。受付の開始は、改めて<span style="white-space:nowrap">ご案内します。</span>
     </p>
     <br>
     <!-- ▼ 個人向け：申込フォーム + 資料請求（Googleフォーム） -->
     <div class="apply-cta">
       <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfDH2z_ESZ5_DypDLcO6fp_MYbRKfvxHsIxX6dOH_IaBE7fIg/viewform" target="_blank" rel="noopener">基礎指導講習会を<span style="white-space:nowrap">申し込む</span><br><small>（オンライン・5,500円）</small></a>
-      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">2級・1級を申し込む<br><small>（対面）</small></a>
+      <a class="btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfAtOFAHIQDMZSkB4A6HzMgBNesmZ02pn6UELIn9Zd6jtJebg/viewform?usp=header" target="_blank" rel="noopener">2級を申し込む<br><small>（対面）</small></a>
     </div>
     <div class="apply-cta" style="margin-top:14px">
       <a class="btn-ghost" href="https://docs.google.com/forms/d/e/1FAIpQLSd_By9XU-ZyOG4cfNkAzY-6F7KR6ekxFtaTGVy1Fl9T35EMHw/viewform?usp=header" target="_blank" rel="noopener">まずは資料請求（無料）</a>
     </div>
     <p class="lp-small center kiso-apply-note" style="margin-top:14px;color:rgba(255,255,255,.85)">
-      基礎指導講習会はオンライン・銀行振込、2級・1級は対面の<span style="white-space:nowrap">講習会です。</span>
+      基礎指導講習会はオンライン・銀行振込、2級・1級は対面の<span style="white-space:nowrap">講習会です</span>（1級は<span style="white-space:nowrap">準備中）。</span>
     </p>
     <p class="contact-note">
       お問い合わせ：<a href="mailto:cheer.tumbling.association@gmail.com">cheer.tumbling.association@gmail.com</a><br>
