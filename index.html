@@ -172,11 +172,13 @@ h2.section-title{
 .team-notice-bar .text{color:rgba(255,255,255,.95)}
 .team-notice-bar .arrow{color:var(--gold);font-weight:700;transition:transform .2s}
 .team-notice-bar:hover .arrow{transform:translateX(4px)}
+.team-notice-bar .new-badge,.team-notice-bar .label,.team-notice-bar .arrow{white-space:nowrap;flex-shrink:0}
 @media (max-width:600px){
   .team-notice-bar{font-size:11.5px;padding:8px 12px;gap:8px;flex-wrap:wrap}
   .team-notice-bar .label{font-size:12.5px}
   .team-notice-bar .new-badge{font-size:9px;padding:2px 7px;letter-spacing:.14em}
   .team-notice-bar .dot{display:none}
+  .team-notice-bar .arrow{display:none}
 }
 
 header.site-header{
@@ -211,8 +213,21 @@ header.site-header{
   transition:background .2s;
 }
 .nav-cta:hover{background:var(--gold-light)}
+/* メニューが1文字だけ折り返さないように（2026-12-22）：語の途中で改行しない・幅が足りない間は詰める */
+.nav-links a,.nav-cta{white-space:nowrap}
+.nav-cta{flex-shrink:0}
+@media (max-width:1180px){
+  .nav-links{gap:18px;font-size:13px}
+}
+@media (min-width:761px) and (max-width:1000px){
+  .brand-text{display:none}
+  .nav-links{gap:14px}
+}
 @media (max-width:760px){
   .nav-links{display:none}
+  /* スマホ・小さい画面：お知らせ帯は一緒に流れ、ロゴと「お申込み」の段だけ上に残す（帯の高さが変わっても重ならない） */
+  .team-notice-bar{position:relative;top:auto}
+  header.site-header{top:0}
 }
 
 /* ===== ヒーロー ===== */
@@ -917,7 +932,7 @@ footer.site-footer{
   <span class="new-badge">NEW</span>
   <span class="label">2027年度 受付中</span>
   <span class="dot">·</span>
-  <span class="text">タンブリング基礎指導講習会（オンライン）を新設／対面講習は<span style="white-space:nowrap">年8回</span>・申込は通年</span>
+  <span class="text">タンブリング基礎指導講習会（オンライン）を新設／<span style="white-space:nowrap">対面講習は年8回</span>・<span style="white-space:nowrap">申込は通年</span></span>
   <span class="arrow">→</span>
 </a>
 
@@ -962,11 +977,11 @@ footer.site-footer{
       <p class="hero-eyebrow">CTA OFFICIAL CERTIFICATION</p>
       <h1>
         指導の質は、<br>
-        <span class="accent">資格で証明する</span>時代へ。
+        <span class="accent">資格で証明する</span><span style="white-space:nowrap">時代へ。</span>
       </h1>
       <p class="lead">
-        経験や感覚だけに頼った指導から、安全管理・段階的指導・基礎構造の理解に基づいた指導へ。<br>
-        チアリーディング／チアダンス／体操・アクロバット教室の指導者のための、CTA公式指導者認定資格です。
+        経験や感覚だけに頼った指導から、安全管理・段階的指導・基礎構造の理解に基づいた<span style="white-space:nowrap">指導へ。</span><br>
+        チアリーディング／チアダンス／体操・アクロバット教室の指導者のための、CTA公式指導者<span style="white-space:nowrap">認定資格です。</span>
       </p>
       <div class="hero-meta">
         <span>2027（令和9）年度　申込受付は通年</span>
@@ -1429,5 +1444,21 @@ footer.site-footer{
   <a href="#apply">受講を申し込む</a>
 </div>
 
+<script>
+/* お知らせ帯が上に残る幅では、ヘッダーを帯のすぐ下に止める（帯が2行になっても重ならない）（2026-12-22） */
+(function(){
+  var bar=document.querySelector('.team-notice-bar'), head=document.querySelector('header.site-header');
+  if(!bar||!head) return;
+  function fit(){
+    var stick = getComputedStyle(bar).position==='sticky';
+    head.style.top = stick ? bar.offsetHeight+'px' : '';
+    /* メニューで移動したとき、見出しが上に残る段（帯＋ヘッダー）に隠れないよう、その高さぶん下に止める */
+    document.documentElement.style.scrollPaddingTop = ((stick ? bar.offsetHeight : 0) + head.offsetHeight) + 'px';
+  }
+  fit(); addEventListener('resize',fit); addEventListener('load',fit); addEventListener('scroll',fit,{passive:true});
+  var mq=matchMedia('(max-width:760px)'); if(mq.addEventListener) mq.addEventListener('change',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(bar);
+})();
+</script>
 </body>
 </html>
